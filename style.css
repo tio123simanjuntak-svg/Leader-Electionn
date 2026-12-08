@@ -1,0 +1,2790 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #F4F6F8;
+    --panel: #30475E;
+    --panel2: #DCE3E9;
+    --border: #FFFFFF;
+    --text: #637D91;
+    --muted: #30475E;
+    --blue: #A7B8C8;
+    --green: #30475E;
+    --purple: #a78bfa;
+    --red: #fb7185;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: #0e1425;
+    border-right: 1px solid var(--border);
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 42px;
+}
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #4f8cff, #8b5cf6);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 5px 25px #4f8cff35;
+}
+
+.brand h2 {
+    font-size: 15px;
+}
+
+.brand span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.menu-label {
+    color: #6d7a95;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    margin: 0 0 13px 10px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #94a3b8;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+.nav-link span {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+.nav-link:hover {
+    background: #19243a;
+    color: white;
+}
+
+.nav-link.active {
+    background: #1b2d4b;
+    color: #72a4ff;
+    border: 1px solid #304b73;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-info {
+    background: #151f34;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    gap: 10px;
+}
+
+.info-icon {
+    width: 22px;
+    height: 22px;
+    border: 1px solid #4f8cff;
+    color: #4f8cff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+}
+
+.sidebar-info strong {
+    font-size: 12px;
+}
+
+.sidebar-info p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+/* MAIN */
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px 38px;
+    max-width: 1700px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.breadcrumb {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 9px;
+}
+
+.breadcrumb span {
+    color: #a8bbd8;
+}
+
+.topbar h2 {
+    font-size: 21px;
+}
+
+.status-badge,
+.simulation-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #9ab2ce;
+    font-size: 11px;
+    background: #131d31;
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 20px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px #36d6a060;
+}
+
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
+    animation: fadeIn 0.35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO */
+
+.hero {
+    min-height: 310px;
+    background:
+        radial-gradient(circle at 78% 45%, #244d9360, transparent 36%),
+        linear-gradient(120deg, #162544, #121a2d 75%);
+    border: 1px solid #2b4266;
+    border-radius: 18px;
+    padding: 35px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 480px;
+    z-index: 2;
+}
+
+.hero-label,
+.banner-label {
+    color: #75a5ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 4vw, 47px);
+    line-height: 1.2;
+    margin: 17px 0;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+    color: #75a5ff;
+}
+
+.hero p {
+    color: #a7b5cb;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 430px;
+    margin-bottom: 24px;
+}
+
+.primary-btn {
+    background: #4f8cff;
+    border: 1px solid #4f8cff;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: #3675f4;
+    transform: translateY(-2px);
+}
+
+.primary-btn span {
+    margin-left: 10px;
+}
+
+.secondary-btn {
+    background: #18243a;
+    border: 1px solid #334561;
+    color: #d5e0f4;
+    padding: 11px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.secondary-btn:hover {
+    background: #22324e;
+}
+
+/* HERO ORBIT */
+
+.hero-visual {
+    width: 340px;
+    height: 270px;
+    position: relative;
+    flex-shrink: 0;
+    margin-right: 20px;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px dashed #507bbd65;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.orbit-1 {
+    width: 150px;
+    height: 150px;
+}
+
+.orbit-2 {
+    width: 220px;
+    height: 220px;
+}
+
+.orbit-3 {
+    width: 280px;
+    height: 280px;
+}
+
+.hero-node {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    background: #BBD6F5;
+    border: 2px solid #8FB7E8;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(80, 110, 150, 0.15);
+}
+
+.center-node {
+    width: 76px;
+    height: 76px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #A9C7EB;
+    border: 2px solid #7EA9E4;
+    color: #000000;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 22px;
+    box-shadow: 0 0 25px rgba(80, 110, 150, 0.2);
+}
+
+.center-node span {
+    font-size: 20px;
+    color: #000000;
+}
+
+.center-node strong {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #000000;
+}
+
+.node-a {
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.node-b {
+    top: 65px;
+    right: 5px;
+}
+
+.node-c {
+    bottom: 16px;
+    right: 45px;
+}
+
+.node-d {
+    bottom: 16px;
+    left: 45px;
+}
+
+.node-e {
+    top: 65px;
+    left: 5px;
+}
+
+/* SECTION */
+
+.section-heading {
+    margin: 32px 0 17px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* ALGORITHM CARDS */
+
+.algorithm-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.algorithm-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.algorithm-card:hover {
+    transform: translateY(-4px);
+    border-color: #475c7c;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.algorithm-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.bully-icon {
+    color: var(--blue);
+    background: #1d3358;
+}
+
+.ring-icon {
+    color: var(--green);
+    background: #183c35;
+}
+
+.raft-icon {
+    color: var(--purple);
+    background: #332651;
+}
+
+.tag {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #8291a9;
+    background: #1a2437;
+    padding: 7px 8px;
+    border-radius: 6px;
+}
+
+.algorithm-card h3 {
+    font-size: 16px;
+    margin: 17px 0 10px;
+}
+
+.algorithm-card p {
+    font-size: 12px;
+    color: #95a4bc;
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #77869f;
+    font-size: 10px;
+    border-top: 1px solid #253149;
+    padding-top: 13px;
+    margin-top: 12px;
+}
+
+.algorithm-card button {
+    background: transparent;
+    color: #7ca9ff;
+    border: 0;
+    font-size: 11px;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+.ring-card button {
+    color: #50d7a4;
+}
+
+.raft-card button {
+    color: #b49aff;
+}
+
+/* BOTTOM PANELS */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.learning-panel,
+.quick-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.learning-panel h3,
+.quick-panel h3 {
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.learning-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.check {
+    width: 20px;
+    height: 20px;
+    background: #183a35;
+    color: var(--green);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.learning-item p {
+    color: #9aa9c0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.quick-panel p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.quick-panel button {
+    width: 100%;
+}
+
+/* GENERAL CONTENT BANNER */
+
+.content-banner {
+    padding: 29px;
+    border-radius: 15px;
+    border: 1px solid #334c71;
+    background: linear-gradient(120deg, #192a49, #131d31);
+    margin-bottom: 22px;
+}
+
+.content-banner h1 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.content-banner p {
+    font-size: 12px;
+    color: #a1b2ca;
+    line-height: 1.7;
+}
+
+.simulation-banner {
+    border-color: #32604f;
+    background: linear-gradient(120deg, #16352f, #131d31);
+}
+
+.simulation-banner .banner-label {
+    color: var(--green);
+}
+
+.comparison-banner {
+    border-color: #58487c;
+    background: linear-gradient(120deg, #302448, #131d31);
+}
+
+.comparison-banner .banner-label {
+    color: var(--purple);
+}
+
+.quiz-banner {
+    border-color: #5c456f;
+    background: linear-gradient(120deg, #332441, #131d31);
+}
+
+.quiz-banner .banner-label {
+    color: #c39cff;
+}
+
+/* LESSON */
+
+.lesson-intro,
+.lesson-content {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.lesson-intro h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.lesson-intro p,
+.lesson-content p {
+    font-size: 13px;
+    color: #a0aec4;
+    line-height: 1.9;
+}
+
+.lesson-tabs {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.lesson-tab {
+    background: #151e30;
+    color: #a1b0c8;
+    border: 1px solid var(--border);
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.lesson-tab.active[data-lesson="bully"] {
+    background: #1d3358;
+    border-color: var(--blue);
+    color: #80aaff;
+}
+
+.lesson-tab.active[data-lesson="ring"] {
+    background: #183c35;
+    border-color: var(--green);
+    color: #54dfad;
+}
+
+.lesson-tab.active[data-lesson="raft"] {
+    background: #332651;
+    border-color: var(--purple);
+    color: #c0a7ff;
+}
+
+.lesson-content h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.lesson-content h3 {
+    font-size: 14px;
+    margin: 22px 0 12px;
+}
+
+.lesson-content ul {
+    padding-left: 20px;
+    margin-top: 12px;
+}
+
+.lesson-content li {
+    color: #9cabc1;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 5px;
+}
+
+.lesson-highlight {
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 10px;
+    border-left: 3px solid var(--blue);
+    background: #1a2941;
+    color: #c4d5f0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.lesson-content[data-color="green"] .lesson-highlight {
+    border-color: var(--green);
+    background: #16342e;
+}
+
+.lesson-content[data-color="purple"] .lesson-highlight {
+    border-color: var(--purple);
+    background: #2c2344;
+}
+
+.lesson-sim-btn {
+    margin-top: 4px;
+}
+
+/* SIMULATION */
+
+.simulation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 17px;
+}
+
+.simulation-main,
+.side-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.simulation-main {
+    overflow: hidden;
+}
+
+.simulation-toolbar {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.simulation-toolbar h3 {
+    font-size: 14px;
+}
+
+.simulation-toolbar p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.algorithm-selector {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 18px;
+}
+
+.sim-algorithm {
+    flex: 1;
+    border: 1px solid #29364d;
+    border-radius: 7px;
+    background: #151e30;
+    color: #9baac1;
+    padding: 10px;
+    font-size: 11px;
+}
+
+.sim-algorithm.active[data-algorithm="bully"] {
+    color: #80aaff;
+    border-color: var(--blue);
+    background: #1c3152;
+}
+
+.sim-algorithm.active[data-algorithm="ring"] {
+    color: #50d7a4;
+    border-color: var(--green);
+    background: #17382f;
+}
+
+.sim-algorithm.active[data-algorithm="raft"] {
+    color: #bba5ff;
+    border-color: var(--purple);
+    background: #302347;
+}
+
+/* NETWORK */
+
+.network {
+    height: 420px;
+    background-color: #0d1423;
+    background-image: radial-gradient(#26344b 1px, transparent 1px);
+    background-size: 22px 22px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 17px;
+    border: 1px solid #222e44;
+    border-radius: 10px;
+}
+
+#network-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.network-line {
+    stroke: #33415b;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+}
+
+.network-line.active-line {
+    stroke: var(--blue);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 5px #4f8cff);
+}
+
+#nodes {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.node {
+    width: 65px;
+    height: 65px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: #18243a;
+    border: 2px solid #41516d;
+    border-radius: 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    z-index: 3;
+    transition: 0.3s;
+}
+
+.node strong {
+    font-size: 12px;
+}
+
+.node small {
+    font-size: 9px;
+    color: #7f90aa;
+}
+
+.node.active-node {
+    border-color: #4f8cff;
+    color: #80aaff;
+}
+
+.node.leader {
+    border-color: #f2c45b;
+    background: #40351f;
+    color: #ffda7c;
+    box-shadow: 0 0 25px #f2c45b35;
+}
+
+.node.candidate {
+    border-color: var(--purple);
+    background: #302345;
+    color: #c3a8ff;
+    box-shadow: 0 0 18px #a78bfa35;
+}
+
+.node.dead {
+    opacity: 0.25;
+    filter: grayscale(1);
+    border-style: dashed;
+}
+
+.node.election-active {
+    animation: nodePulse 1s infinite;
+}
+
+@keyframes nodePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+        box-shadow: 0 0 24px #4f8cff60;
+    }
+}
+
+.node.ring-node {
+    border-color: #36d6a0;
+    color: #36d6a0;
+}
+
+.node.raft-node {
+    border-color: #a78bfa;
+    color: #a78bfa;
+}
+
+.node.raft-leader {
+    border-color: #a78bfa;
+    background: #33254b;
+    box-shadow: 0 0 24px #a78bfa45;
+    color: #d1baff;
+}
+
+.node .node-star {
+    font-size: 9px;
+}
+
+.message-bubble {
+    position: absolute;
+    z-index: 5;
+    background: #1e3a5f;
+    border: 1px solid #4f8cff;
+    color: #b9d2ff;
+    padding: 6px 9px;
+    font-size: 9px;
+    border-radius: 7px;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    box-shadow: 0 0 15px #4f8cff40;
+    animation: messagePop 0.3s ease;
+}
+
+.message-bubble.ring-message {
+    background: #173a30;
+    border-color: var(--green);
+    color: #9cf0ce;
+    box-shadow: 0 0 15px #36d6a040;
+}
+
+.message-bubble.raft-message {
+    background: #302345;
+    border-color: var(--purple);
+    color: #cdbaff;
+    box-shadow: 0 0 15px #a78bfa40;
+}
+
+@keyframes messagePop {
+    from {
+        opacity: 0;
+        scale: 0.8;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+.sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 17px;
+}
+
+.sim-controls button {
+    padding: 10px 13px;
+    font-size: 11px;
+}
+
+.node-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 17px 17px;
+}
+
+.small-btn {
+    background: #162137;
+    border: 1px solid #33425b;
+    color: #aebed4;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+}
+
+.small-btn:hover {
+    background: #22324c;
+}
+
+.danger-btn {
+    color: #fb879a;
+    border-color: #71404e;
+    background: #321e2b;
+}
+
+/* SIDE PANELS */
+
+.simulation-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.side-panel {
+    padding: 17px;
+}
+
+.side-panel h3 {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid #243149;
+    font-size: 11px;
+}
+
+.info-row:last-child {
+    border: 0;
+}
+
+.info-row span {
+    color: #91a0b8;
+}
+
+.info-row strong {
+    color: #d9e5f7;
+}
+
+.event-log {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 11px;
+    color: #9eacc2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.log-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4f8cff;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.explanation-panel p {
+    font-size: 11px;
+    color: #9cabc1;
+    line-height: 1.8;
+}
+
+/* COMPARISON */
+
+.comparison-table-wrapper {
+    overflow-x: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #263149;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.comparison-table th {
+    background: #18243a;
+    color: #86aaff;
+    font-weight: 600;
+}
+
+.comparison-table td {
+    color: #9eacc2;
+}
+
+.comparison-table td:first-child {
+    color: #dce5f2;
+    font-weight: 600;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-note {
+    margin-top: 18px;
+    background: #181f33;
+    border: 1px solid #3b3157;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.comparison-note h3 {
+    font-size: 14px;
+    color: #c0a8ff;
+    margin-bottom: 10px;
+}
+
+.comparison-note p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #a3b0c5;
+}
+
+/* QUIZ */
+
+.quiz-container {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 26px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    color: #95a5bd;
+    font-size: 11px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #263149;
+    border-radius: 20px;
+    margin: 16px 0 25px;
+    overflow: hidden;
+}
+
+#quiz-progress {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #4f8cff, #a78bfa);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.quiz-container h2 {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.quiz-option {
+    width: 100%;
+    background: #151f32;
+    border: 1px solid #2b3850;
+    border-radius: 9px;
+    padding: 14px;
+    color: #afbdd1;
+    text-align: left;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.quiz-option:hover:not(.disabled) {
+    border-color: #4f8cff;
+    background: #1a2941;
+}
+
+.quiz-option.correct {
+    border-color: #36d6a0;
+    background: #16372f;
+    color: #83e8c1;
+}
+
+.quiz-option.wrong {
+    border-color: #fb7185;
+    background: #3a202c;
+    color: #ffa4b3;
+}
+
+.quiz-option.disabled {
+    cursor: default;
+}
+
+#quiz-feedback {
+    font-size: 12px;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.quiz-container #next-question {
+    margin-top: 10px;
+}
+
+.quiz-container #next-question:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    color: #65748e;
+    font-size: 10px;
+    border-top: 1px solid #202b40;
+    padding-top: 20px;
+    margin-top: 35px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .main-content {
+        padding: 25px;
+    }
+
+    .simulation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .simulation-side {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .explanation-panel {
+        grid-column: span 2;
+    }
+
+    .hero-visual {
+        transform: scale(0.85);
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 10px;
+    }
+
+    .brand {
+        justify-content: center;
+    }
+
+    .brand > div:last-child,
+    .menu-label,
+    .nav-link:not(.active),
+    .nav-link.active {
+        font-size: 0;
+    }
+
+    .brand > div:last-child,
+    .sidebar-info,
+    .nav-link {
+        overflow: hidden;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .nav-link span {
+        font-size: 19px;
+    }
+
+    .sidebar-info {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 75px;
+    }
+
+    .algorithm-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        opacity: 0.5;
+        position: absolute;
+        right: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 5;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-content {
+        padding: 18px 12px;
+    }
+
+    .topbar h2 {
+        font-size: 17px;
+    }
+
+    .status-badge {
+        display: none;
+    }
+
+    .hero {
+        padding: 25px 20px;
+        min-height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .hero-visual {
+        transform: scale(0.75);
+        right: -80px;
+        bottom: -30px;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .simulation-side {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .explanation-panel {
+        grid-column: auto;
+    }
+
+    .network {
+        height: 350px;
+        margin: 0 10px;
+    }
+
+    .node {
+        width: 54px;
+        height: 54px;
+        border-radius: 13px;
+    }
+
+    .sim-controls button {
+        flex: 1;
+    }
+
+    .content-banner h1 {
+        font-size: 24px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+
+/* ==========================================
+   FINAL NODE COLOR - DUSTY BLUE & SILVER
+========================================== */
+
+/* Semua node pada simulasi */
+.network .node {
+    background: #BBD6F5 !important;
+    border: 2px solid #8FB7E8 !important;
+    color: #000000 !important;
+}
+
+/* Tulisan di dalam node */
+.network .node strong,
+.network .node small {
+    color: #000000 !important;
+}
+
+/* Node Leader */
+.network .node.leader,
+.network .node.raft-leader {
+    background: #A9C7EB !important;
+    border: 2px solid #7EA9E4 !important;
+    color: #000000 !important;
+}
+
+/* Node Candidate */
+.network .node.candidate {
+    background: #C9DCF3 !important;
+    border: 2px solid #9ABBE5 !important;
+    color: #000000 !important;
+}
+
+/* Node Ring */
+.network[data-algorithm="ring"] .node {
+    background: #BBD6F5 !important;
+    border-color: #8FB7E8 !important;
+}
+
+/* Node Raft */
+.network[data-algorithm="raft"] .node {
+    background: #BBD6F5 !important;
+    border-color: #8FB7E8 !important;
+}
+
+/* Node Bully */
+.network[data-algorithm="bully"] .node {
+    background: #BBD6F5 !important;
+    border-color: #8FB7E8 !important;
+}
+
+/* Tulisan tetap hitam */
+.network .node * {
+    color: #000000 !important;
+}
+
+/* MESSAGE ANIMATION */
+
+.message-bubble {
+    animation: messageAppear 0.4s ease forwards;
+}
+
+@keyframes messageAppear {
+    0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 0;
+    }
+
+    60% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ELECTION MESSAGE */
+
+.message-bubble.ring-message {
+    animation: ringMessage 0.5s ease;
+}
+
+@keyframes ringMessage {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5) rotate(-30deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0);
+    }
+}
+
+.message-bubble.raft-message {
+    animation: raftMessage 0.6s ease;
+}
+
+@keyframes raftMessage {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0);
+    }
+}
+
+/* ==============================
+   LEARNING GUIDE / NETWORK LEGEND
+================================ */
+
+.network-legend {
+    margin-top: 35px;
+    padding: 30px;
+    background: #111d33;
+    border: 1px solid #273b59;
+    border-radius: 18px;
+}
+
+.legend-header {
+    margin-bottom: 25px;
+}
+
+.legend-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #6d9fff;
+}
+
+.legend-header h2 {
+    font-size: 24px;
+    color: #e8efff;
+    margin: 10px 0;
+}
+
+.legend-header p {
+    color: #9eacc5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.legend-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.legend-card {
+    padding: 22px;
+    background: #172640;
+    border: 1px solid #2c4262;
+    border-radius: 15px;
+    transition: 0.3s ease;
+}
+
+.legend-card:hover {
+    transform: translateY(-5px);
+    border-color: #5c91f5;
+    background: #1b2e4b;
+}
+
+.legend-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.node-icon {
+    color: #70a8ff;
+    background: #213b63;
+}
+
+.leader-icon {
+    color: #65c8ff;
+    background: #16466a;
+}
+
+.message-icon {
+    color: #63dfb1;
+    background: #1c4a3f;
+}
+
+.election-icon {
+    color: #c2a0ff;
+    background: #3a2b5d;
+}
+
+.legend-card h3 {
+    font-size: 17px;
+    color: #edf3ff;
+    margin-bottom: 10px;
+}
+
+.legend-card p {
+    font-size: 13px;
+    color: #a8b7ce;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .legend-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .network-legend {
+        padding: 20px;
+    }
+
+    .legend-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   BACKGROUND DUSTY BLUE & SILVER
+   HANYA MENGUBAH WARNA BACKGROUND
+========================================== */
+
+/* 1. Background halaman */
+body {
+    background: #F4F6F8;
+}
+
+/* 2. Sidebar */
+.sidebar {
+    background: #637D91;
+}
+
+/* 3. Informasi sidebar */
+.sidebar-info {
+    background: #A7B8C8;
+}
+
+/* 4. Navigasi aktif dan hover */
+.nav-link:hover,
+.nav-link.active {
+    background: #A7B8C8;
+}
+
+/* 5. Ikon logo */
+.brand-icon {
+    background: #A7B8C8;
+}
+
+/* 6. Status online */
+.status-badge,
+.simulation-status {
+    background: #EAF0F5;
+}
+
+/* 7. Banner utama */
+.hero {
+    background: linear-gradient(
+        120deg,
+        #FFFFFF,
+        #DCE3E9
+    );
+}
+
+/* 8. Tombol utama dan kedua */
+.primary-btn,
+.secondary-btn {
+    background: #637D91;
+}
+
+/* 9. Kartu algoritma */
+.algorithm-card {
+    background: #FFFFFF;
+}
+
+/* 10. Panel pembelajaran */
+.learning-panel,
+.quick-panel {
+    background: #FFFFFF;
+}
+
+/* 11. Banner halaman materi */
+.content-banner {
+    background: linear-gradient(
+        120deg,
+        #A7B8C8,
+        #EAF0F5
+    );
+}
+
+/* 12. Banner simulasi, perbandingan, evaluasi */
+.simulation-banner,
+.comparison-banner,
+.quiz-banner {
+    background: linear-gradient(
+        120deg,
+        #A7B8C8,
+        #EAF0F5
+    );
+}
+
+/* 13. Materi pembelajaran */
+.lesson-intro,
+.lesson-content {
+    background: #FFFFFF;
+}
+
+/* 14. Tab materi */
+.lesson-tab {
+    background: #EAF0F5;
+}
+
+/* 15. Highlight materi */
+.lesson-highlight {
+    background: #DCE3E9;
+}
+
+/* 16. Panel simulasi */
+.simulation-main,
+.side-panel {
+    background: #FFFFFF;
+}
+
+/* 17. Tombol pilihan algoritma */
+.sim-algorithm {
+    background: #EAF0F5;
+}
+
+/* 18. Area jaringan simulasi */
+.network {
+    background-color: #F4F6F8;
+    background-image: radial-gradient(
+        #DCE3E9 1px,
+        transparent 1px
+    );
+}
+
+/* 19. Node jaringan */
+.node {
+    background: #FFFFFF;
+}
+
+/* 20. Tombol kontrol simulasi */
+.small-btn {
+    background: #EAF0F5;
+}
+
+.danger-btn {
+    background: #F8EAEA;
+}
+
+/* 21. Tabel perbandingan */
+.comparison-table-wrapper {
+    background: #FFFFFF;
+}
+
+.comparison-table th {
+    background: #A7B8C8;
+}
+
+.comparison-table td {
+    background: #FFFFFF;
+}
+
+/* 22. Catatan perbandingan */
+.comparison-note {
+    background: #EAF0F5;
+}
+
+/* 23. Kuis evaluasi */
+.quiz-container {
+    background: #FFFFFF;
+}
+
+.quiz-option {
+    background: #EAF0F5;
+}
+
+/* 24. Progress bar */
+.progress-bar {
+    background: #DCE3E9;
+}
+
+/* 25. Panduan dan legenda jaringan */
+.network-legend {
+    background: #EAF0F5;
+}
+
+.legend-card {
+    background: #FFFFFF;
+}
+
+/* 26. Kotak ikon legenda */
+.legend-icon {
+    background: #DCE3E9;
+}
+
+
+/* ==========================================
+   MEMAKSA SELURUH TULISAN MENJADI HITAM
+========================================== */
+
+/* Semua elemen teks di seluruh website */
+body,
+body *,
+body *::before,
+body *::after {
+    color: #000000 !important;
+}
+
+/* Tulisan pada tombol */
+button,
+button *,
+.primary-btn,
+.secondary-btn,
+.small-btn,
+.sim-algorithm,
+.quiz-option {
+    color: #000000 !important;
+}
+
+/* Tulisan navigasi dan sidebar */
+.sidebar,
+.sidebar *,
+.nav-link,
+.nav-link *,
+.brand,
+.brand *,
+.sidebar-info,
+.sidebar-info * {
+    color: #000000 !important;
+}
+
+/* Tulisan banner dan halaman */
+.hero,
+.hero *,
+.content-banner,
+.content-banner *,
+.section-heading,
+.section-heading * {
+    color: #000000 !important;
+}
+
+/* Tulisan kartu algoritma */
+.algorithm-card,
+.algorithm-card *,
+.learning-panel,
+.learning-panel *,
+.quick-panel,
+.quick-panel * {
+    color: #000000 !important;
+}
+
+/* Tulisan materi */
+.lesson-intro,
+.lesson-intro *,
+.lesson-content,
+.lesson-content *,
+.lesson-tabs,
+.lesson-tabs * {
+    color: #000000 !important;
+}
+
+/* Tulisan simulasi */
+.simulation-main,
+.simulation-main *,
+.side-panel,
+.side-panel *,
+.network,
+.network *,
+.node,
+.node *,
+.message-bubble {
+    color: #000000 !important;
+}
+
+/* Tulisan perbandingan */
+.comparison-table,
+.comparison-table *,
+.comparison-note,
+.comparison-note * {
+    color: #000000 !important;
+}
+
+/* Tulisan evaluasi */
+.quiz-container,
+.quiz-container *,
+.quiz-option,
+.quiz-option * {
+    color: #000000 !important;
+}
+
+/* Tulisan panduan dan legenda */
+.network-legend,
+.network-legend *,
+.legend-card,
+.legend-card * {
+    color: #000000 !important;
+}
+
+/* Tulisan dalam input */
+input,
+textarea,
+select,
+option,
+input::placeholder,
+textarea::placeholder {
+    color: #000000 !important;
+}
+
+/* Ikon SVG mengikuti warna hitam */
+svg,
+svg * {
+    color: #000000 !important;
+    fill: currentColor;
+}
+
+
+/* ==========================================
+   PERBAIKAN WARNA SEMUA NODE
+   DUSTY BLUE & SILVER
+========================================== */
+
+/* Semua node User */
+.network .node,
+.network[data-algorithm="bully"] .node,
+.network[data-algorithm="ring"] .node,
+.network[data-algorithm="raft"] .node {
+    background: #BBD6F5 !important;
+    border: 2px solid #8FB7E8 !important;
+    color: #000000 !important;
+    box-shadow: 0 5px 15px rgba(80, 110, 150, 0.15) !important;
+}
+
+/* Tulisan di dalam node */
+.network .node strong,
+.network .node small,
+.network .node span {
+    color: #000000 !important;
+}
+
+/* Node Leader */
+.network .node.leader,
+.network .node.raft-leader,
+.network .node.leader.raft-node {
+    background: #A9C7EB !important;
+    border: 2px solid #7EA9E4 !important;
+    color: #000000 !important;
+    box-shadow: 0 5px 18px rgba(80, 110, 150, 0.2) !important;
+}
+
+/* Node Candidate */
+.network .node.candidate {
+    background: #C9DCF3 !important;
+    border: 2px solid #9ABBE5 !important;
+    color: #000000 !important;
+}
+
+/* Node aktif dalam proses pemilihan */
+.network .node.active-node,
+.network .node.election-active {
+    background: #BBD6F5 !important;
+    color: #000000 !important;
+}
+
+/* Ikon bintang pada Leader */
+.network .node .node-star {
+    color: #000000 !important;
+}
+
+
+/* ==========================================
+   ALGORITHM CARDS - DUSTY BLUE & SILVER
+========================================== */
+
+/* Kartu algoritma */
+.algorithm-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3E9 !important;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(48, 71, 94, 0.07);
+}
+
+/* Efek ketika kartu disentuh */
+.algorithm-card:hover {
+    border-color: #A7B8C8 !important;
+    box-shadow: 0 8px 20px rgba(48, 71, 94, 0.12);
+}
+
+/* Ikon Bully, Ring, dan Raft */
+.bully-icon,
+.ring-icon,
+.raft-icon {
+    background: #BBD6F5 !important;
+    color: #000000 !important;
+    border: 1px solid #A7B8C8;
+    border-radius: 13px;
+}
+
+/* Label ID-BASED, RING-BASED, CONSENSUS */
+.algorithm-card .tag {
+    background: #DCE3E9 !important;
+    color: #000000 !important;
+    border: 1px solid #C5D1DC;
+    border-radius: 7px;
+}
+
+/* Judul algoritma */
+.algorithm-card h3 {
+    color: #000000 !important;
+}
+
+/* Deskripsi algoritma */
+.algorithm-card p {
+    color: #000000 !important;
+}
+
+/* Informasi tambahan kartu */
+.algorithm-card .card-meta {
+    color: #000000 !important;
+    border-top-color: #DCE3E9 !important;
+}
+
+/* Tombol pada kartu */
+.algorithm-card button,
+.algorithm-card button:hover,
+.ring-card button,
+.raft-card button {
+    color: #000000 !important;
+}
+
+
+/* =====================================
+   WARNA MATERI - DUSTY BLUE DARK
+===================================== */
+
+/* Tab Bully, Ring, Raft */
+.lesson-tab {
+    background: #DCE5ED !important;
+    color: #1D2939 !important;
+    border: 1px solid #B8C8D8 !important;
+}
+
+/* Tab aktif */
+.lesson-tab.active[data-lesson="bully"],
+.lesson-tab.active[data-lesson="ring"],
+.lesson-tab.active[data-lesson="raft"] {
+    background: #496982 !important;
+    color: #FFFFFF !important;
+    border-color: #496982 !important;
+}
+
+/* Panel materi */
+.lesson-intro,
+.lesson-content {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD7E2 !important;
+    box-shadow: 0 4px 12px rgba(48, 71, 94, 0.08);
+}
+
+/* Judul materi */
+.lesson-content h2,
+.lesson-content h3,
+.lesson-intro h2 {
+    color: #1D2939 !important;
+}
+
+/* Paragraf dan daftar */
+.lesson-content p,
+.lesson-content li,
+.lesson-intro p {
+    color: #273849 !important;
+}
+
+/* Highlight materi */
+.lesson-highlight {
+    background: #DCE5ED !important;
+    border-left: 4px solid #496982 !important;
+    color: #1D2939 !important;
+}
+
+/* Tulisan highlight */
+.lesson-highlight * {
+    color: #1D2939 !important;
+}
+
+/* Label bagian Konsep Dasar dan Proses Pemilihan */
+.lesson-content h3 {
+    color: #30475E !important;
+}
+
+/* Background halaman */
+body {
+    background: #E9EFF4 !important;
+}
+
+
+/* ==========================================
+   SIMULASI NETWORK VISUALIZATION
+   DUSTY BLUE & SILVER
+========================================== */
+
+/* Panel utama simulasi */
+.simulation-main,
+.simulation-main .side-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #C5D2DE !important;
+}
+
+/* Judul Network Visualization */
+.simulation-toolbar h3 {
+    color: #1D2939 !important;
+}
+
+/* Deskripsi simulasi */
+.simulation-toolbar p {
+    color: #496276 !important;
+}
+
+/* Status Ready */
+.simulation-status {
+    background: #DCE5ED !important;
+    border: 1px solid #B8C8D8 !important;
+    color: #30475E !important;
+}
+
+/* Titik status */
+.status-dot {
+    background: #496982 !important;
+}
+
+/* Area pilihan algoritma */
+.algorithm-selector {
+    background: transparent;
+}
+
+/* Tombol Bully, Ring, dan Raft */
+.sim-algorithm {
+    background: #E2EAF1 !important;
+    color: #1D2939 !important;
+    border: 1px solid #A7B8C8 !important;
+}
+
+/* Tombol algoritma aktif */
+.sim-algorithm.active,
+.sim-algorithm.active[data-algorithm="bully"],
+.sim-algorithm.active[data-algorithm="ring"],
+.sim-algorithm.active[data-algorithm="raft"] {
+    background: #496982 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #30475E !important;
+}
+
+/* Area visualisasi jaringan */
+.network {
+    background-color: #E9EFF4 !important;
+    background-image: radial-gradient(
+        #B8C8D8 1px,
+        transparent 1px
+    ) !important;
+    border: 1px solid #A7B8C8 !important;
+    border-radius: 12px;
+}
+
+/* Garis komunikasi antar-node */
+.network .network-line {
+    stroke: #718DA5 !important;
+}
+
+/* Garis komunikasi aktif */
+.network .network-line.active-line {
+    stroke: #30475E !important;
+}
+
+/* Node User */
+.network .node {
+    background: #BBD0E2 !important;
+    border: 2px solid #7898B4 !important;
+    color: #000000 !important;
+}
+
+/* Tulisan dalam node */
+.network .node strong,
+.network .node small {
+    color: #000000 !important;
+}
+
+/* Node Leader */
+.network .node.leader,
+.network .node.raft-leader {
+    background: #91AEC9 !important;
+    border: 2px solid #496982 !important;
+    color: #000000 !important;
+}
+
+/* Node Candidate */
+.network .node.candidate {
+    background: #CADAE8 !important;
+    border: 2px solid #7898B4 !important;
+    color: #000000 !important;
+}
+
+/* Pesan komunikasi */
+.network .message-bubble {
+    background: #496982 !important;
+    border: 1px solid #30475E !important;
+    color: #FFFFFF !important;
+}
+
+/* Panel informasi simulasi */
+.side-panel h3,
+.info-row strong,
+.info-row span,
+.log-entry,
+.explanation-panel p {
+    color: #1D2939 !important;
+}
+
+/* Tombol kontrol simulasi */
+.sim-controls button,
+.node-controls button {
+    background: #DCE5ED !important;
+    border: 1px solid #A7B8C8 !important;
+    color: #1D2939 !important;
+}
+
+/* Tombol berbahaya */
+.sim-controls .danger-btn,
+.node-controls .danger-btn {
+    background: #E8DADA !important;
+    border-color: #C9AEB0 !important;
+    color: #1D2939 !important;
+}
+
+
+/* ==========================================
+   NETWORK BACKGROUND - DARK DUSTY BLUE
+========================================== */
+
+.network {
+    background-color: #9FB3C5 !important;
+
+    background-image: radial-gradient(
+        #718DA5 1.2px,
+        transparent 1.2px
+    ) !important;
+
+    background-size: 22px 22px !important;
+    border: 1px solid #718DA5 !important;
+}
+
+/* Background Bully */
+.network[data-algorithm="bully"] {
+    background:
+        radial-gradient(
+            circle at center,
+            #AFC1D1,
+            #91A8BC
+        ) !important;
+}
+
+/* Background Ring */
+.network[data-algorithm="ring"] {
+    background:
+        radial-gradient(
+            circle at center,
+            #AFC1D1,
+            #91A8BC
+        ) !important;
+}
+
+/* Background Raft */
+.network[data-algorithm="raft"] {
+    background:
+        radial-gradient(
+            circle at center,
+            #AFC1D1,
+            #91A8BC
+        ) !important;
+}
+
+
+/* ==========================================
+   TROPHY ICON - LEADER TERPILIH
+========================================== */
+
+/* Posisi node yang menjadi Leader */
+.network .node.leader,
+.network .node.raft-leader {
+    position: absolute;
+    overflow: visible !important;
+}
+
+/* Menampilkan tanda piala */
+.network .node.leader::after,
+.network .node.raft-leader::after {
+    content: "🏆";
+    position: absolute;
+    top: -19px;
+    right: -15px;
+    font-size: 21px;
+    line-height: 1;
+    z-index: 10;
+    animation: trophyAppear 0.6s ease-out;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+/* Animasi kemunculan piala */
+@keyframes trophyAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.2) translateY(10px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.3) translateY(-3px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* BACKGROUND TOMBOL SIMULASI - DARK DUSTY BLUE */
+
+.sim-controls button,
+.node-controls button,
+.small-btn {
+    background: #C1D0DE !important;
+    border: 1px solid #8DA5BB !important;
+    color: #000000 !important;
+    transition: 0.2s ease;
+}
+
+/* Efek saat mouse diarahkan */
+.sim-controls button:hover,
+.node-controls button:hover,
+.small-btn:hover {
+    background: #A9BED1 !important;
+    border-color: #718DA7 !important;
+}
+
+/* Tombol Kill Node */
+.danger-btn {
+    background: #D5C1C4 !important;
+    border-color: #B7959B !important;
+    color: #000000 !important;
+}
+
+/* Efek tombol Kill Node */
+.danger-btn:hover {
+    background: #C5A6AC !important;
+}
+
+/* TOMBOL KILL NODE - DUSTY RED */
+
+.danger-btn {
+    background: #D9A6A9 !important;
+    border: 1px solid #BD7F85 !important;
+    color: #000000 !important;
+}
+
+.danger-btn:hover {
+    background: #C9878D !important;
+    border-color: #A9636B !important;
+}
+
+/* STATUS READY */
+.status-badge,
+.simulation-status {
+    background-color: #DCE6EE !important;
+    border: 1px solid #B7C9D8 !important;
+    color: #000000 !important;
+    border-radius: 25px;
+}
+
+/* TITIK READY */
+.status-dot {
+    background-color: #49677F !important;
+    box-shadow: none !important;
+}
+
+/* STATUS RUNNING */
+.status-badge.is-running,
+.simulation-status.is-running {
+    background-color: #D8F3E3 !important;
+    border: 1px solid #8BD4A8 !important;
+    color: #000000 !important;
+}
+
+/* TITIK RUNNING */
+.status-badge.is-running .status-dot,
+.simulation-status.is-running .status-dot {
+    background-color: #22A65A !important;
+    box-shadow: 0 0 8px #22A65A70 !important;
+}
+
+/* STATUS SIMULASI */
+
+#sim-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Ready - warna normal */
+#sim-status.is-ready {
+    background: #e2eaf1 !important;
+    color: #304b63 !important;
+    border: 1px solid #b8c9d8;
+}
+
+/* Running - hijau */
+#sim-status.is-running {
+    background: #d1eadb !important;
+    color: #176b3a !important;
+    border: 1px solid #78bd91;
+}
+
+/* Paused - kuning */
+#sim-status.is-paused {
+    background: #f8edc9 !important;
+    color: #8a6412 !important;
+    border: 1px solid #dfc16b;
+}
+
+/* Completed - hijau */
+#sim-status.is-completed {
+    background: #d1eadb !important;
+    color: #176b3a !important;
+    border: 1px solid #78bd91;
+}
+
+/* Leader Failure - merah */
+#sim-status.is-failed {
+    background: #f3d8d8 !important;
+    color: #a52e2e !important;
+    border: 1px solid #d99595;
+}
+
+
+/* ==========================================
+   MASTERING LEADER ELECTION
+   FUTURISTIC TECHNOLOGY HERO BACKGROUND
+========================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 45%,
+            rgba(42, 130, 210, 0.30),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 15% 10%,
+            rgba(52, 112, 180, 0.20),
+            transparent 40%
+        ),
+        linear-gradient(
+            115deg,
+            #10243c 0%,
+            #193653 48%,
+            #254b70 100%
+        ) !important;
+}
+
+/* Lapisan pola sirkuit dan grid */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(70, 170, 255, 0.45) 1.5px,
+            transparent 2px
+        ),
+        linear-gradient(
+            135deg,
+            transparent 48%,
+            rgba(77, 160, 230, 0.10) 49%,
+            transparent 50%
+        );
+
+    background-size:
+        24px 24px,
+        260px 260px;
+
+    opacity: 0.32;
+}
+
+/* Cahaya biru di bagian kanan */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: 5%;
+    top: 5%;
+    z-index: 0;
+    pointer-events: none;
+
+    background: rgba(38, 145, 255, 0.17);
+    border-radius: 50%;
+    filter: blur(110px);
+}
+
+/* Canvas animasi jaringan */
+#network-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Konten utama di atas animasi */
+.hero-content,
+.hero-visual {
+    position: relative;
+    z-index: 2;
+}
+
+/* Judul */
+.hero h1 {
+    color: #ffffff !important;
+    text-shadow: 0 3px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero h1 span {
+    color: #65baff !important;
+}
+
+/* Label */
+.hero-label {
+    color: #d7eaff !important;
+    letter-spacing: 4px;
+}
+
+/* Deskripsi */
+.hero p {
+    color: #d1e2f5 !important;
+}
+
+/* Tombol */
+.hero .primary-btn {
+    background: #a9d5f5;
+    color: #10243c !important;
+    border: 1px solid #79baff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    transition: 0.3s ease;
+}
+
+.hero .primary-btn:hover {
+    background: #d1eaff;
+    transform: translateY(-3px);
+}
+
+/* Ilustrasi node */
+.hero-node,
+.center-node {
+    box-shadow:
+        0 0 20px rgba(75, 170, 255, 0.25),
+        0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Mengurangi animasi jika pengguna memilih
+   pengaturan reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    #network-background {
+        display: none;
+    }
+}
+
+
+/* TES BACKGROUND NETWORK */
+.network {
+    background: #183B5B !important;
+    position: relative !important;
+    overflow: hidden !important;
+    min-height: 420px;
+}
+
+.network::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    width: 300px !important;
+    height: 300px !important;
+    border: 3px dashed #80C9FF !important;
+    border-radius: 50% !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+.network::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    width: 180px !important;
+    height: 180px !important;
+    border: 3px solid #80C9FF !important;
+    border-radius: 50% !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+#nodes,
+#network-lines {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+}
+
+
+/* =========================================
+   LEADER ELECTION - TAMPILAN SESUAI REFERENSI
+   MENGHILANGKAN LINGKARAN BESAR
+   ========================================= */
+
+/* Background area simulasi */
+#network {
+    position: relative !important;
+    background-color: #B8CCDC !important;
+
+    /* Pola titik-titik tetap dipertahankan */
+    background-image: radial-gradient(
+        circle,
+        #879FB2 2px,
+        transparent 2.5px
+    ) !important;
+    background-size: 46px 46px !important;
+
+    border: 3px solid #829CAF !important;
+    border-radius: 30px !important;
+    overflow: hidden !important;
+}
+
+/* Hilangkan lingkaran SVG */
+#network-lines circle {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+/* Hilangkan elemen lingkaran dekoratif */
+#network .ring,
+#network .circle,
+#network .orbit,
+#network .pulse,
+#network .network-ring,
+#network .election-ring {
+    display: none !important;
+}
+
+/* Hilangkan lingkaran dari pseudo-element */
+#network::before,
+#network::after,
+#network .ring::before,
+#network .ring::after,
+#network .orbit::before,
+#network .orbit::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Pertahankan tampilan node */
+#network .node {
+    background: #C5E0F7 !important;
+    border: 2px solid #37698E !important;
+    border-radius: 25px !important;
+    color: #000000 !important;
+    box-shadow: 0 8px 15px rgba(30, 60, 85, 0.15) !important;
+}
+
+/* Tulisan node hitam */
+#network .node * {
+    color: #000000 !important;
+}
+
+/* Garis penghubung */
+#network-lines line {
+    stroke: #244B6B !important;
+    stroke-dasharray: 8 7;
+}
+
+/* ==========================================
+   WARNA NODE DINAMIS LEADER ELECTION
+   ========================================== */
+
+/* Semua node ACTIVE: biru muda */
+#network #nodes .node:not(.leader):not(.dead) {
+    background: #C5E0F7 !important;
+    border: 2px solid #37698E !important;
+    color: #000000 !important;
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+/* Node yang sedang menjadi LEADER: biru gelap */
+#network #nodes .node.leader,
+#network #nodes .node.raft-leader {
+    background: #527FA8 !important;
+    border: 3px solid #244B6B !important;
+    color: #000000 !important;
+    box-shadow: 0 8px 18px rgba(25, 55, 85, 0.30) !important;
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+/* Tulisan pada semua node tetap hitam */
+#network #nodes .node strong,
+#network #nodes .node small {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+
+/* ==========================================
+   RING TOPOLOGY - LINGKARAN SEMPURNA
+   Satu garis tipis mengikuti keliling lingkaran.
+   Tidak menggunakan gambar, polygon, atau garis silang.
+========================================== */
+#network[data-algorithm="ring"] #network-lines circle.network-ring-circle {
+    display: block !important;
+    fill: none !important;
+    stroke: #37698E !important;
+    stroke-width: 2.5px !important;
+    stroke-dasharray: none !important;
+    stroke-linecap: round !important;
+    opacity: 0.95 !important;
+    vector-effect: non-scaling-stroke;
+}
+
+#network[data-algorithm="ring"] #network-lines line {
+    display: none !important;
+}
+
+#network[data-algorithm="ring"] #network-lines {
+    overflow: visible;
+}
+
+
+/* Kontrol simulasi yang dapat digunakan dan dibaca dengan jelas */
+.node-picker { display:flex; align-items:center; gap:8px; color:#1D2939; font-size:13px; }
+.node-picker select { min-width:150px; padding:10px 12px; border:1px solid #8DA5BB; border-radius:9px; background:#fff; color:#1D2939; }
+.simulation-extra-controls { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:0 17px 18px; color:#1D2939; font-size:13px; }
+.simulation-extra-controls input[type="range"] { width:150px; accent-color:#37698E; }
+.split-vote-option { display:flex; align-items:center; gap:6px; }
+#network[data-algorithm="ring"] #network-lines circle.network-ring-circle { display:block !important; fill:none !important; stroke:#37698E !important; stroke-width:2px !important; stroke-dasharray:none !important; opacity:1 !important; }
+#network[data-algorithm="ring"] #network-lines line { display:none !important; }
+@media(max-width:700px){ .node-picker { width:100%; } .simulation-extra-controls { align-items:flex-start; } }
+
+.backend-status { margin:0 0 10px; font-size:12px; color:#52677b; }
+.backend-status.connected { color:#16734a; }
+.backend-status.disconnected { color:#9b4b35; }
+
+.saved-history-item { margin:0 0 8px; padding:8px 10px; border-left:3px solid #7FA4C2; background:#F3F7FA; border-radius:5px; font-size:12px; color:#26384A; }
+#raft-split-vote:disabled { opacity:.45; cursor:not-allowed; }
+
+.log-time { flex:0 0 auto; color:#60758A; font-size:10px; font-variant-numeric:tabular-nums; margin-right:5px; }

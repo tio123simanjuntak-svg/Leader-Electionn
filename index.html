@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leader Election Learning Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">ALE</div>
+            <div>
+                <h2> Algoritma Leader Election</h2>
+                <span>From Group 18</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU PEMBELAJARAN</p>
+
+        <nav>
+            <a href="#home" class="nav-link active" data-page="home">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#materi" class="nav-link" data-page="materi">
+                <span>▤</span> Materi
+            </a>
+
+            <a href="#simulasi" class="nav-link" data-page="simulasi">
+                <span>◉</span> Simulasi
+            </a>
+
+            <a href="#perbandingan" class="nav-link" data-page="perbandingan">
+                <span>⇄</span> Perbandingan
+            </a>
+
+            <a href="#quiz" class="nav-link" data-page="quiz">
+                <span>✎</span> Quiz
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-info">
+                <div class="info-icon">i</div>
+                <div>
+                    <strong>Learning Mode</strong>
+                    <p>Pelajari sistem terdistribusi secara interaktif.</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Learning Center / <span id="breadcrumb">Dashboard</span></p>
+                <h2 id="page-title">Dashboard Pembelajaran</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    Interactive Learning
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="home" class="page active">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-label">DISTRIBUTED SYSTEMS</div>
+                    <h1>MASTERING<br>
+                        <span>Leader Election</span>
+                    </h1>
+
+                    <p>
+                        Pelajari bagaimana sistem terdistribusi memilih pemimpin
+                        untuk mengoordinasikan proses komunikasi antar-node
+                        melalui algoritma Bully, Ring, dan Raft.
+                    </p>
+
+                    <button class="primary-btn" onclick="navigate('materi')">
+                        Mulai Belajar <span>→</span>
+                    </button>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+                    <div class="orbit orbit-3"></div>
+
+                    <div class="hero-node center-node">
+                        <span>★</span>
+                        <strong>LEADER</strong>
+                    </div>
+
+                    <div class="hero-node node-a">User</div>
+                    <div class="hero-node node-b">User</div>
+                    <div class="hero-node node-c">User</div>
+                    <div class="hero-node node-d">User</div>
+                    <div class="hero-node node-e">User</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Algoritma Pembelajaran</h2>
+                    <p>Kenali mekanisme pemilihan leader dalam distributed systems.</p>
+                </div>
+            </div>
+
+            <div class="algorithm-cards">
+
+                <div class="algorithm-card bully-card">
+                    <div class="card-top">
+                        <div class="algorithm-icon bully-icon">B</div>
+                        <span class="tag">ID-BASED</span>
+                    </div>
+
+                    <h3>Bully Algorithm</h3>
+                    <p>
+                        Memilih node dengan ID tertinggi yang masih aktif
+                        sebagai coordinator atau leader.
+                    </p>
+
+                    <div class="card-meta">
+                        <span>◉ Priority-based</span>
+                        <span>01</span>
+                    </div>
+
+                    <button onclick="openAlgorithm('bully')">Pelajari Algoritma →</button>
+                </div>
+
+                <div class="algorithm-card ring-card">
+                    <div class="card-top">
+                        <div class="algorithm-icon ring-icon">R</div>
+                        <span class="tag">RING-BASED</span>
+                    </div>
+
+                    <h3>Ring Algorithm</h3>
+                    <p>
+                        Mengirimkan pesan election secara berurutan melalui
+                        node dalam struktur jaringan berbentuk ring.
+                    </p>
+
+                    <div class="card-meta">
+                        <span>◉ Circular Election</span>
+                        <span>02</span>
+                    </div>
+
+                    <button onclick="openAlgorithm('ring')">Pelajari Algoritma →</button>
+                </div>
+
+                <div class="algorithm-card raft-card">
+                    <div class="card-top">
+                        <div class="algorithm-icon raft-icon">R</div>
+                        <span class="tag">CONSENSUS</span>
+                    </div>
+
+                    <h3>Raft Algorithm</h3>
+                    <p>
+                        Menggunakan election dan voting mayoritas untuk
+                        menentukan leader dalam sebuah cluster.
+                    </p>
+
+                    <div class="card-meta">
+                        <span>◉ Majority Voting</span>
+                        <span>03</span>
+                    </div>
+
+                    <button onclick="openAlgorithm('raft')">Pelajari Algoritma →</button>
+                </div>
+
+            </div>
+
+            <div class="bottom-grid">
+                <div class="learning-panel">
+                    <h3>Tujuan Pembelajaran</h3>
+
+                    <div class="learning-item">
+                        <span class="check">✓</span>
+                        <p>Memahami konsep Leader Election dalam sistem terdistribusi.</p>
+                    </div>
+
+                    <div class="learning-item">
+                        <span class="check">✓</span>
+                        <p>Memahami proses pemilihan leader pada Bully, Ring, dan Raft.</p>
+                    </div>
+
+                    <div class="learning-item">
+                        <span class="check">✓</span>
+                        <p>Mengamati proses election melalui visualisasi simulasi.</p>
+                    </div>
+
+                    <div class="learning-item">
+                        <span class="check">✓</span>
+                        <p>Membandingkan kelebihan dan mekanisme setiap algoritma.</p>
+                    </div>
+                </div>
+
+                <div class="quick-panel">
+                    <h3>Quick Learning</h3>
+                    <p>Mulai simulasi pemilihan leader.</p>
+
+                    <button class="secondary-btn" onclick="navigate('simulasi')">
+                        Buka Simulation Lab →
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MATERI -->
+        <section id="materi" class="page">
+
+            <div class="content-banner">
+                <span class="banner-label">LEARNING MODULE</span>
+                <h1>Materi Leader Election</h1>
+                <p>Pelajari teori, mekanisme, dan cara kerja algoritma.</p>
+            </div>
+
+            <div class="lesson-intro">
+                <h2>Apa itu Leader Election?</h2>
+                <p>
+                   Leader election adalah mekanisme koordinasi dalam sistem terdistribusi untuk memilih satu node sebagai pemimpin secara aman 
+                   (tidak ada dua leader sekaligus) dan andal (leader baru terpilih saat leader lama gagal), 
+                   sehingga sistem tetap konsisten dan tersedia meskipun sebagian node mengalami kegagalan.
+                </p>
+            </div>
+
+            <div class="lesson-tabs">
+                <button class="lesson-tab active" data-lesson="bully">Bully</button>
+                <button class="lesson-tab" data-lesson="ring">Ring</button>
+                <button class="lesson-tab" data-lesson="raft">Raft</button>
+            </div>
+
+            <div id="lesson-content" class="lesson-content"></div>
+
+            <button class="primary-btn lesson-sim-btn" onclick="navigate('simulasi')">
+                Coba Simulasi <span>→</span>
+            </button>
+
+        </section>
+
+        <!-- SIMULASI -->
+        <section id="simulasi" class="page">
+
+            <div class="content-banner simulation-banner">
+                <span class="banner-label">INTERACTIVE LAB</span>
+                <h1>Simulasi Leader Election</h1>
+                <p>Pelajari proses pemilihan leader melalui node virtual dan pesan algoritma.</p>
+            </div>
+
+            <div class="simulation-layout">
+
+                <div class="simulation-main">
+
+                    <div class="simulation-toolbar">
+                        <div>
+                            <h3>Visualisasi Jaringan Node</h3>
+                            <p>Amati komunikasi dan perubahan status antar-node</p>
+                        </div>
+
+                        <div class="simulation-status">
+                            <span class="status-dot"></span>
+                            <span id="sim-status">OK · Siap</span>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-selector">
+                        <button class="sim-algorithm active" data-algorithm="bully">Bully</button>
+                        <button class="sim-algorithm" data-algorithm="ring">Ring</button>
+                        <button class="sim-algorithm" data-algorithm="raft">Raft</button>
+                    </div>
+
+                    <div id="network" class="network">
+                        <svg id="network-lines"></svg>
+                        <div id="nodes"></div>
+                        <div id="message-overlay"></div>
+                    </div>
+
+                    <div class="sim-controls">
+                        <button id="start-btn" class="primary-btn">▶ Mulai</button>
+                        <button id="step-btn" class="secondary-btn">▣ Langkah</button>
+                        <button id="pause-btn" class="secondary-btn">Ⅱ Jeda</button>
+                        <button id="reset-btn" class="secondary-btn">↻ Ulangi</button>
+                    </div>
+
+                    <div class="node-controls">
+                        <label class="node-picker">Pilih node
+                            <select id="node-select" aria-label="Pilih node untuk tindakan"></select>
+                        </label>
+                        <button id="add-node-btn" class="small-btn">＋ Tambah Node</button>
+                        <button id="kill-node-btn" class="small-btn danger-btn">✕ Matikan Node</button>
+                        <button id="recover-node-btn" class="small-btn">↻ Pulihkan Node</button>
+                    </div>
+                    <div class="simulation-extra-controls">
+                        <label for="speed-control">Kecepatan animasi</label>
+                        <input id="speed-control" type="range" min="350" max="2200" step="150" value="1200">
+                        <span id="speed-value">Normal</span>
+                        <label class="split-vote-option"><input id="raft-split-vote" type="checkbox"> Peragakan split vote Raft</label>
+                    </div>
+
+                </div>
+
+                <div class="simulation-side">
+
+                    <div class="side-panel">
+                        <h3>Informasi Node</h3>
+                        <div class="info-row">
+                            <span>Jumlah Node</span>
+                            <strong id="total-nodes">5</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Node Aktif</span>
+                            <strong id="active-nodes">5</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Leader Saat Ini</span>
+                            <strong id="current-leader">None</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Status Election</span>
+                            <strong id="election-status">Idle</strong>
+                        </div>
+                        <div class="info-row"><span>Jumlah Pesan</span><strong id="message-count">0</strong></div>
+                        <div class="info-row"><span>Durasi Election</span><strong id="election-duration">0,0 dtk</strong></div>
+                        <div class="info-row"><span>Heartbeat Raft (terpisah)</span><strong id="heartbeat-count">0</strong></div>
+                        <div class="info-row"><span>Current Term Raft</span><strong id="raft-term">1</strong></div>
+                    </div>
+
+                    <div class="side-panel">
+                        <h3>Log Kejadian</h3>
+                        <p id="backend-status" class="backend-status">Backend belum diperiksa.</p>
+                        <div id="event-log" class="event-log">
+                            <div class="log-entry">
+                                <span class="log-dot"></span>
+                                <span>Simulation initialized. Network ready.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-panel">
+                        <h3>Riwayat Simulasi Tersimpan</h3>
+                        <div id="saved-history" class="saved-history">Riwayat akan tampil setelah backend dan MySQL terhubung.</div>
+                    </div>
+
+                    <div class="side-panel explanation-panel">
+                        <h3>Penjelasan Algoritma</h3>
+                        <p id="algorithm-explanation">
+                            Pilih algoritma dan tekan Start untuk melihat
+                            proses pemilihan leader.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PERBANDINGAN -->
+        <section id="perbandingan" class="page">
+
+            <div class="content-banner comparison-banner">
+                <span class="banner-label">COMPARATIVE STUDY</span>
+                <h1>Algorithm Comparison</h1>
+                <p>Bandingkan mekanisme pemilihan leader dari ketiga algoritma.</p>
+            </div>
+
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Bully</th>
+                            <th>Ring</th>
+                            <th>Raft</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Dasar Pemilihan</td>
+                            <td>ID tertinggi aktif</td>
+                            <td>ID tertinggi pada daftar ELECTION yang kembali ke penginisiasi</td>
+                            <td>Voting mayoritas</td>
+                        </tr>
+
+                        <tr>
+                            <td>Topologi</td>
+                            <td>Jaringan bebas</td>
+                            <td>Ring / melingkar</td>
+                            <td>Cluster</td>
+                        </tr>
+
+                        <tr>
+                            <td>Komunikasi</td>
+                            <td>Pesan ke node ID lebih tinggi</td>
+                            <td>Pesan diteruskan dalam ring</td>
+                            <td>RequestVote dan heartbeat</td>
+                        </tr>
+
+                        <tr>
+                            <td>Proses Election</td>
+                            <td>Persaingan berdasarkan ID</td>
+                            <td>ELECTION membawa daftar ID melalui successor; COORDINATOR diumumkan melalui ring</td>
+                            <td>Candidate meminta suara</td>
+                        </tr>
+
+                        <tr>
+                            <td>Penentu Leader</td>
+                            <td>Node ID tertinggi aktif</td>
+                            <td>Kandidat dengan ID tertinggi dalam ring</td>
+                            <td>Candidate dengan mayoritas vote</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ketahanan</td>
+                            <td>Election ulang saat leader gagal</td>
+                            <td>Election ulang ketika diperlukan</td>
+                            <td>Election ulang dengan term baru</td>
+                        </tr>
+
+                        <tr>
+                            <td>Karakteristik</td>
+                            <td>Sederhana dan cepat pada kondisi tertentu</td>
+                            <td>Komunikasi terstruktur</td>
+                            <td>Term, satu suara per server per term, dan mayoritas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="comparison-note">
+                <h3>Kesimpulan Perbandingan</h3>
+                <p>
+                    Bully menggunakan prioritas ID node, Ring mengandalkan
+                    peredaran pesan election dalam struktur melingkar,
+                    sedangkan Raft menggunakan voting mayoritas untuk
+                    menentukan leader. Ketiganya memiliki pendekatan berbeda
+                    dalam mengatasi perubahan kondisi node.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="page">
+
+            <div class="content-banner quiz-banner">
+                <span class="banner-label">KNOWLEDGE TEST</span>
+                <h1>Test Your Knowledge</h1>
+                <p>Uji pemahamanmu mengenai algoritma Leader Election.</p>
+            </div>
+
+            <div class="quiz-container">
+
+                <div class="quiz-top">
+                    <span id="quiz-number">Question 1 / 5</span>
+                    <span id="quiz-score-label">Score: 0</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="quiz-progress"></div>
+                </div>
+
+                <h2 id="quiz-question"></h2>
+
+                <div id="quiz-options"></div>
+
+                <div id="quiz-feedback"></div>
+
+                <button id="next-question" class="primary-btn" disabled>
+                    Next Question →
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Leader Election Learning Center</p>
+            <p>Distributed Systems Interactive Learning</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

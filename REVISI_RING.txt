@@ -1,0 +1,12 @@
+RINGKASAN REVISI FINAL LEARN
+
+- Visualisasi Ring menggunakan satu garis SVG berbentuk lingkaran sempurna, tipis, solid, dan responsif. Node N1, N2, dan seterusnya ditempatkan merata pada keliling lingkaran.
+- Bully diperbaiki agar proses election menggunakan ELECTION, OK/ANSWER, dan COORDINATOR; coordinator mengikuti ID tertinggi yang aktif.
+- Ring diperbaiki sesuai varian daftar ID satu arah pada Bab II: ELECTION mengelilingi successor aktif, membawa daftar ID, kembali ke penginisiasi, memilih ID tertinggi dalam daftar, lalu mengedarkan COORDINATOR.
+- Raft diperbaiki agar menggunakan currentTerm, Candidate, satu suara per server per term, RequestVote, mayoritas, split vote, dan AppendEntries/heartbeat. Heartbeat dihitung terpisah.
+- Kontrol simulasi: Mulai, Langkah, Jeda, Ulangi, pilih node, tambah node, matikan node, pulihkan node, dan atur kecepatan animasi.
+- Status siap ditampilkan sebagai OK · Siap. Label node menggunakan N1, N2, dan seterusnya.
+- Metrik jumlah pesan dan durasi election ditampilkan; event log diberi waktu.
+- Frontend HTML/CSS/JavaScript terhubung ke REST API Express dan MySQL untuk status koneksi serta riwayat simulasi.
+- Ruang lingkup tetap node virtual di browser. Raft tidak mencakup replikasi log penuh atau joint consensus; penambahan membership pada Raft merupakan model pembelajaran terbatas.
+- Uji asap mesin algoritma tersedia pada tests-simulation.js.
